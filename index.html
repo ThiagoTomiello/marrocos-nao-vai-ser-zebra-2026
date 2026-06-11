@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marrocos não vai ser zebra — Copa 2026</title>
+<style>
+  :root{
+    --red: #C1272D;
+    --green: #006233;
+    --gold: #D4AF37;
+    --bg: #0a0d12;
+    --bg2: #11151c;
+    --text: #f3f1ea;
+    --muted: #9aa3ad;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  body{
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    overflow-x:hidden;
+  }
+
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(193,39,45,0.12), transparent 40%),
+      radial-gradient(circle at 85% 80%, rgba(0,98,51,0.15), transparent 45%),
+      radial-gradient(circle at 50% 50%, rgba(212,175,55,0.05), transparent 60%);
+    pointer-events:none;
+    z-index:0;
+  }
+
+  header{
+    position:relative;
+    text-align:center;
+    padding: 90px 20px 60px;
+    z-index:1;
+  }
+
+  .tag{
+    display:inline-block;
+    padding: 6px 18px;
+    border:1px solid var(--gold);
+    border-radius: 999px;
+    color: var(--gold);
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    font-weight:600;
+  }
+
+  h1{
+    font-size: clamp(2.6rem, 8vw, 6rem);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -2px;
+    background: linear-gradient(135deg, #fff 30%, var(--gold) 70%, var(--red) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-transform: uppercase;
+  }
+
+  h1 span{
+    display:block;
+    font-size: 0.45em;
+    -webkit-text-fill-color: var(--muted);
+    color: var(--muted);
+    font-weight: 700;
+    letter-spacing: 6px;
+    margin-bottom: 10px;
+  }
+
+  .sub{
+    max-width: 740px;
+    margin: 28px auto 0;
+    font-size: 1.15rem;
+    color: var(--muted);
+    line-height:1.7;
+  }
+
+  .sub b{ color:var(--text); }
+
+  /* SCOREBOARD */
+  .scoreboard{
+    position:relative;
+    z-index:1;
+    max-width: 1000px;
+    margin: 50px auto 0;
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    padding: 0 20px;
+  }
+  .stat{
+    background: linear-gradient(160deg, var(--bg2), #0c1016);
+    border: 1px solid rgba(212,175,55,0.15);
+    border-radius: 16px;
+    padding: 22px 14px;
+    text-align:center;
+    transition: transform .25s ease, border-color .25s ease;
+  }
+  .stat:hover{ transform: translateY(-6px); border-color: var(--gold); }
+  .stat .num{
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight:900;
+    color: var(--gold);
+  }
+  .stat .lbl{
+    margin-top:6px;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+  }
+
+  /* SECTION TITLE */
+  .section-title{
+    text-align:center;
+    margin: 100px 0 50px;
+    position:relative;
+    z-index:1;
+  }
+  .section-title h2{
+    font-size: clamp(1.8rem, 5vw, 3.2rem);
+    font-weight: 900;
+    text-transform:uppercase;
+    letter-spacing:-1px;
+  }
+  .section-title h2 .hl{ color: var(--red); }
+  .section-title p{
+    color: var(--muted);
+    margin-top:12px;
+    font-size:1rem;
+  }
+
+  /* ARGUMENTS GRID */
+  .grid{
+    position:relative;
+    z-index:1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px 40px;
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+  }
+
+  .card{
+    background: linear-gradient(160deg, var(--bg2), #0d1117);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 20px;
+    padding: 30px;
+    position:relative;
+    overflow:hidden;
+    transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+  }
+  .card::before{
+    content:"";
+    position:absolute; top:0; left:0; right:0; height:4px;
+    background: linear-gradient(90deg, var(--red), var(--gold), var(--green));
+    opacity:0;
+    transition: opacity .3s ease;
+  }
+  .card:hover{
+    transform: translateY(-8px);
+    border-color: rgba(212,175,55,0.4);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+  }
+  .card:hover::before{ opacity:1; }
+
+  .card .icon{
+    font-size: 2.4rem;
+    margin-bottom: 16px;
+    display:block;
+  }
+  .card h3{
+    font-size: 1.3rem;
+    margin-bottom: 12px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+  .card p{
+    color: var(--muted);
+    line-height: 1.7;
+    font-size: 0.96rem;
+  }
+  .card p b{ color: var(--gold); }
+
+  /* SCOUTING REPORT */
+  .scout{
+    position:relative;
+    z-index:1;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 20px 60px;
+  }
+  .scout-item{
+    display:flex;
+    gap:20px;
+    padding: 18px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    align-items:center;
+  }
+  .scout-item:last-child{ border-bottom:none; }
+  .scout-tag{
+    flex-shrink:0;
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:900;
+    font-size:0.85rem;
+    text-align:center;
+    border: 2px solid var(--gold);
+    color: var(--gold);
+    background: rgba(212,175,55,0.08);
+    line-height:1.1;
+  }
+  .scout-text strong{ display:block; font-size:1.05rem; margin-bottom:4px; }
+  .scout-text span{ color: var(--muted); font-size: 0.9rem; }
+
+  /* VERDICT */
+  .verdict{
+    position:relative;
+    z-index:1;
+    text-align:center;
+    margin: 100px auto;
+    max-width: 900px;
+    padding: 60px 30px;
+    border-radius: 28px;
+    background: linear-gradient(135deg, rgba(193,39,45,0.12), rgba(0,98,51,0.12));
+    border: 1px solid rgba(212,175,55,0.25);
+  }
+  .verdict h2{
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    letter-spacing:-1px;
+  }
+  .verdict h2 .gold{ color: var(--gold); }
+  .verdict p{
+    font-size: 1.1rem;
+    color: var(--text);
+    line-height: 1.8;
+    max-width: 650px;
+    margin: 0 auto;
+  }
+  .verdict .stamp{
+    margin-top: 30px;
+    display:inline-block;
+    border: 3px solid var(--red);
+    color: var(--red);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    padding: 10px 28px;
+    border-radius: 10px;
+    transform: rotate(-4deg);
+    font-size: 1.1rem;
+  }
+
+  footer{
+    text-align:center;
+    padding: 30px 20px 60px;
+    color: var(--muted);
+    font-size: 0.85rem;
+    position:relative;
+    z-index:1;
+  }
+  footer b{ color: var(--gold); }
+
+  @media (max-width:600px){
+    .scoreboard{ grid-template-columns: repeat(2,1fr); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="tag">🇲🇦 Copa do Mundo 2026 — Análise Pré-Torneio</div>
+  <h1><span>O aviso está dado</span>Marrocos não vai ser zebra</h1>
+  <p class="sub">
+    Em 2022, Marrocos foi <b>4º lugar</b> com a melhor defesa do torneio. Em 2026, chega ainda mais forte:
+    <b>geração mais madura</b>, <b>mais experiência de elite europeia</b> e <b>identidade tática consolidada</b>.
+    Se alguém te chamar de "zebra" de novo, mostra essa tela.
+  </p>
+</header>
+
+<section class="scoreboard">
+  <div class="stat"><div class="num">4º</div><div class="lbl">Lugar na Copa anterior (2022)</div></div>
+  <div class="stat"><div class="num">Top 15</div><div class="lbl">Ranking FIFA</div></div>
+  <div class="stat"><div class="num">+1</div><div class="lbl">Champions League no elenco (Hakimi)</div></div>
+  <div class="stat"><div class="num">Walid Regragui</div><div class="lbl">Treinador mantido desde 2022</div></div>
+</section>
+
+<div class="section-title">
+  <h2>Por que não tem <span class="hl">surpresa</span> nenhuma</h2>
+  <p>O "favoritismo oculto" do Marrocos é construído há anos — não vai começar agora.</p>
+</div>
+
+<section class="grid">
+  <div class="card">
+    <span class="icon">🧬</span>
+    <h3>A mesma base, agora mais experiente</h3>
+    <p>O grupo que chegou à semifinal de 2022 não se desfez — <b>amadureceu</b>. Jogadores que tinham 23, 24 anos
+    em Catar chegam a 2026 no auge físico e tático, com a vivência de uma campanha histórica no currículo.</p>
+  </div>
+
+  <div class="card">
+    <span class="icon">🔒</span>
+    <h3>Identidade defensiva continua intacta</h3>
+    <p>A marca registrada de Walid Regragui é o <b>bloco baixo organizado</b> e a transição rápida.
+    É um sistema replicável e já testado contra Espanha, Bélgica e Portugal — não depende de um "dia de sorte" para funcionar.</p>
+  </div>
+
+  <div class="card">
+    <span class="icon">⭐</span>
+    <h3>Hakimi, agora campeão da Champions</h3>
+    <p><b>Achraf Hakimi</b> — capitão e principal nome do elenco — chega como <b>campeão da UEFA Champions League pelo PSG</b>,
+    no auge da carreira. Ter o melhor lateral-direito do mundo no time muda completamente o patamar de "zebra".</p>
+  </div>
+
+  <div class="card">
+    <span class="icon">🆕</span>
+    <h3>Reforços de peso na geração seguinte</h3>
+    <p>Nomes como <b>Brahim Díaz</b> (que optou por representar Marrocos), <b>Bilal El Khannouss</b> e
+    <b>Eliesse Ben Seghir</b> chegam de temporadas relevantes em clubes europeus de ponta, dando ainda mais
+    qualidade técnica a um time que já era organizado.</p>
+  </div>
+
+  <div class="card">
+    <span class="icon">🧠</span>
+    <h3>Comissão técnica que não mudou</h3>
+    <p>Trocar de treinador depois de um 4º lugar histórico seria amador — e Marrocos não trocou.
+    <b>Continuidade de comissão técnica</b> é exatamente o que separa "feito isolado" de "potência consolidada".</p>
+  </div>
+
+  <div class="card">
+    <span class="icon">🌎</span>
+    <h3>Pressão zero, expectativa real</h3>
+    <p>Em 2022 ninguém esperava nada — e ainda assim entregaram. Em 2026, chegam com <b>respeito</b> de todo mundo
+    e ranking condizente. Ou seja: dessa vez, se passarem de fase, ninguém poderá dizer "foi sorte" de novo.</p>
+  </div>
+</section>
+
+<div class="section-title">
+  <h2>Quem carrega o <span class="hl">favoritismo</span></h2>
+  <p>O time que pode aparecer "do nada" pra muita gente — mas não devia.</p>
+</div>
+
+<section class="scout">
+  <div class="scout-item">
+    <div class="scout-tag">CAP<br>PSG</div>
+    <div class="scout-text"><strong>Achraf Hakimi — Lateral-direito / Capitão</strong><span>Campeão da Champions League 2024/25 pelo PSG. Um dos melhores do mundo na posição.</span></div>
+  </div>
+  <div class="scout-item">
+    <div class="scout-tag">GOL<br>Al-Hilal</div>
+    <div class="scout-text"><strong>Yassine Bounou — Goleiro</strong><span>Peça-chave da defesa lendária de 2022, segue como titular indiscutível.</span></div>
+  </div>
+  <div class="scout-item">
+    <div class="scout-tag">MEI<br>Real Madrid</div>
+    <div class="scout-text"><strong>Brahim Díaz — Meia-atacante</strong><span>Formado nas categorias de base do Real Madrid e Manchester City, escolheu defender Marrocos.</span></div>
+  </div>
+  <div class="scout-item">
+    <div class="scout-tag">VOL<br>Fiorentina</div>
+    <div class="scout-text"><strong>Sofyan Amrabat — Volante</strong><span>Box-to-box que roubou a cena em 2022, referência de equilíbrio no meio-campo.</span></div>
+  </div>
+  <div class="scout-item">
+    <div class="scout-tag">ATA<br>Sevilla</div>
+    <div class="scout-text"><strong>Youssef En-Nesyri — Centroavante</strong><span>Artilheiro de força física e finalização, autor de gols decisivos na campanha de 2022.</span></div>
+  </div>
+  <div class="scout-item">
+    <div class="scout-tag">JOV<br>Leicester</div>
+    <div class="scout-text"><strong>Bilal El Khannouss — Meia</strong><span>Uma das principais joias da nova geração, traz dinamismo extra ao meio de campo.</span></div>
+  </div>
+</section>
+
+<div class="verdict">
+  <h2>Veredito: <span class="gold">favorito disfarçado</span></h2>
+  <p>
+    Marrocos não chega a 2026 "tentando repetir" um milagre. Chega com <b>elenco mais forte</b>,
+    <b>sistema tático testado</b>, <b>treinador mantido</b> e <b>jogadores no auge em clubes de elite</b>.
+    Quem ainda chamar de zebra simplesmente não acompanhou os últimos 4 anos.
+  </p>
+  <div class="stamp">Não vai ser zebra</div>
+</div>
+
+<footer>
+  Baseado no elenco e contexto conhecidos até a véspera da Copa de 2026.<br>
+  Feito pra acabar com o debate antes mesmo de começar. 🇲🇦
+</footer>
+
+</body>
+</html>
